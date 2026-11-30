@@ -325,3 +325,32 @@ DPAD_COLOR_BL = {100/255, 100/255, 0/255, 150/255}
 DPAD_COLOR_BC = {100/255, 150/255, 40/255, 150/255}
 DPAD_COLOR_BR = {0/255, 0/255, 100/255, 150/255}
 
+CREDITED_SUPPORTERS = {
+  'akabob56',
+  'jeanniegrey',
+  'soup_or_king',
+  'saltomanga',
+  'meesegamez',
+  'k_tronix',
+  'himeh3',
+  'flatulenceknocker',
+  'official_wutnot',
+  'roughcookie',
+  'theshakycoder',
+  'tjtheprogrammer',
+  'punymagus',
+  'prostokotylo',
+  'theveryrealrev',
+  'sqwinge',
+  'brettdoestwitch',
+  'brightsidemovement',
+  'lokitrixter',
+  'kviktus',
+  'cainedeegan',
+  'dukeofgod',
+  'salsa247365',
+  'viperjay1',
+  'meatyunicorns',
+}
+CREDITED_SUPPORTERS_TEXT = table.concat(CREDITED_SUPPORTERS, '\n')
+
