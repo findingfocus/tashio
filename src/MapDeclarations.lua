@@ -338,7 +338,7 @@ local function spawnBat(mapRow, mapColumn, opts)
     attackSpeed = opts.attackSpeed or BAT_ATTACK_SPEED,
     pursueTrigger = opts.pursueTrigger,
     type = 'bat',
-    status = 'corrupt',
+    status = opts.status,
     corrupted = true,
     enemy = true,
     zigzagTime = 0,
@@ -373,6 +373,7 @@ local function spawnGecko(mapRow, mapColumn, opts)
     direction = opts.direction or 'left',
     type = 'gecko',
     walkSpeed = opts.walkSpeed,
+    status = opts.status,
     aiPath = math.random(1, 2),
     resonanceState = 'corrupt',
     corrupted = true,
@@ -406,6 +407,7 @@ local function spawnBoar(mapRow, mapColumn, opts)
     direction = opts.direction or 'left',
     type = 'boar',
     walkSpeed = opts.walkSpeed or 14,
+    status = opts.status,
     aiPath = math.random(1, 2),
     resonanceState = 'corrupt',
     corrupted = true,
@@ -418,13 +420,13 @@ local function spawnBoar(mapRow, mapColumn, opts)
 end
 
 --BOTTOM LEFT ROOM
-spawnBat(4, 11, {spawnColumn = 8, spawnRow = 8, spawnTimer = 3})
+spawnBat(4, 11, {spawnColumn = 8, spawnRow = 8, spawnTimer = 3, status = 'corrupt'})
 
 
 --TOP LEFT ROOM
-spawnBat(3, 11, {spawnColumn = 3, spawnRow = 8, spawnTimer = 1, attackSpeed = BAT_ATTACK_SPEED / 2})
-spawnBat(3, 11, {spawnColumn = 10, spawnRow = 6, spawnTimer = 1, attackSpeed = BAT_ATTACK_SPEED / 2})
-spawnBat(3, 11, {spawnColumn = 3, spawnRow = 1, spawnTimer = 0.25, attackSpeed = BAT_ATTACK_SPEED / 2})
+spawnBat(3, 11, {spawnColumn = 3, spawnRow = 8, spawnTimer = 1, attackSpeed = BAT_ATTACK_SPEED / 2, status = 'corrupt'})
+spawnBat(3, 11, {spawnColumn = 10, spawnRow = 6, spawnTimer = 1, attackSpeed = BAT_ATTACK_SPEED / 2, status = 'corrupt'})
+spawnBat(3, 11, {spawnColumn = 3, spawnRow = 1, spawnTimer = 0.25, attackSpeed = BAT_ATTACK_SPEED / 2, status = 'corrupt'})
 
 
 
@@ -449,7 +451,7 @@ table.insert(MAP[3][12].entities, Entity {
 })
 --]]
 
-spawnBat(3, 12, {spawnColumn = 10, spawnRow = 3, spawnTimer = 1, pursueTrigger = 2})
+spawnBat(3, 12, {spawnColumn = 10, spawnRow = 3, spawnTimer = 1, pursueTrigger = 2, status = 'corrupt'})
 
 
 --TOP RIGHT ROOM
@@ -473,22 +475,22 @@ table.insert(MAP[3][13].entities, Entity {
 })
 --]]
 
-spawnBat(3, 13, {spawnColumn = 5, spawnRow = 8, spawnTimer = 3, pursueTrigger = 2})
-spawnBat(3, 13, {spawnColumn = 10, spawnRow = 3, spawnTimer = 9, pursueTrigger = 2})
-spawnBat(3, 13, {spawnColumn = 10, spawnRow = 6, spawnTimer = 18, pursueTrigger = 2})
+spawnBat(3, 13, {spawnColumn = 5, spawnRow = 8, spawnTimer = 3, pursueTrigger = 2, status = 'corrupt'})
+spawnBat(3, 13, {spawnColumn = 10, spawnRow = 3, spawnTimer = 9, pursueTrigger = 2, status = 'corrupt'})
+spawnBat(3, 13, {spawnColumn = 10, spawnRow = 6, spawnTimer = 18, pursueTrigger = 2, status = 'corrupt'})
 
 
 
 --BOTTOM RIGHT ROOM
 --NORMIE BAT
-spawnBat(4, 13, {spawnColumn = 7, spawnRow = 1, spawnTimer = 5, walkSpeed = 25})
-spawnBat(4, 13, {spawnColumn = 1, spawnRow = 2, spawnTimer = 12, attackSpeed = BAT_ATTACK_SPEED / 2, pursueTrigger = 2})
-spawnBat(4, 13, {spawnColumn = 1, spawnRow = 4, spawnTimer = 16, attackSpeed = BAT_ATTACK_SPEED / 2, pursueTrigger = 2})
-spawnBat(4, 13, {spawnColumn = 3, spawnRow = 8, spawnTimer = 14, attackSpeed = BAT_ATTACK_SPEED / 2, pursueTrigger = 2})
+spawnBat(4, 13, {spawnColumn = 7, spawnRow = 1, spawnTimer = 5, walkSpeed = 25, status = 'corrupt'})
+spawnBat(4, 13, {spawnColumn = 1, spawnRow = 2, spawnTimer = 12, attackSpeed = BAT_ATTACK_SPEED / 2, pursueTrigger = 2, status = 'corrupt'})
+spawnBat(4, 13, {spawnColumn = 1, spawnRow = 4, spawnTimer = 16, attackSpeed = BAT_ATTACK_SPEED / 2, pursueTrigger = 2, status = 'corrupt'})
+spawnBat(4, 13, {spawnColumn = 3, spawnRow = 8, spawnTimer = 14, attackSpeed = BAT_ATTACK_SPEED / 2, pursueTrigger = 2, status = 'corrupt'})
 --RIGHT SIDE DEMON BATS
-spawnBat(4, 13, {spawnColumn = 10, spawnRow = 4, spawnTimer = 2, attackSpeed = 0.2, pursueTrigger = 2})
-spawnBat(4, 13, {spawnColumn = 10, spawnRow = 4, spawnTimer = 2, attackSpeed = 0.2, pursueTrigger = 2})
-spawnBat(4, 13, {spawnColumn = 10, spawnRow = 4, spawnTimer = 2, attackSpeed = BAT_ATTACK_SPEED / 4, pursueTrigger = 2})
+spawnBat(4, 13, {spawnColumn = 10, spawnRow = 4, spawnTimer = 2, attackSpeed = 0.2, pursueTrigger = 2, status = 'corrupt'})
+spawnBat(4, 13, {spawnColumn = 10, spawnRow = 4, spawnTimer = 2, attackSpeed = 0.2, pursueTrigger = 2, status = 'corrupt'})
+spawnBat(4, 13, {spawnColumn = 10, spawnRow = 4, spawnTimer = 2, attackSpeed = BAT_ATTACK_SPEED / 4, pursueTrigger = 2, status = 'corrupt'})
 --[[
 table.insert(MAP[1][12].entities, Entity {
   animations = ENTITY_DEFS['bat'].animations,
@@ -527,12 +529,12 @@ table.insert(MAP[1][12].entities, Entity {
 --]]
 --
 --GECKO FOREST BY RUINS
-spawnGecko(5, 5, {spawnXTile = 5, spawnYTile = 3, direction = 'left', walkSpeed = 40})
+spawnGecko(5, 5, {spawnXTile = 5, spawnYTile = 3, direction = 'left', walkSpeed = 40, status = 'corrupt'})
 --GECKO FOREST BY REFINERY
-spawnGecko(5, 3, {spawnXTile = 6, spawnYTile = 2, direction = 'left', walkSpeed = 40})
+spawnGecko(5, 3, {spawnXTile = 6, spawnYTile = 2, direction = 'left', walkSpeed = 40, status = 'corrupt'})
 
 --GECKO FOREST
-spawnGecko(6, 3, {spawnXTile = 3, spawnYTile = 5, direction = 'left', walkSpeed = 44})
+spawnGecko(6, 3, {spawnXTile = 3, spawnYTile = 5, direction = 'left', walkSpeed = 44, status = 'corrupt'})
 
 --GECKO TOWN MIDWAY
 -- table.insert(MAP[7][3].entities, Entity {
@@ -551,14 +553,14 @@ spawnGecko(6, 3, {spawnXTile = 3, spawnYTile = 5, direction = 'left', walkSpeed 
 -- })
 
 --BOAR
-spawnBoar(7, 3, {spawnXTile = 1, spawnYTile = 2, direction = 'left', walkSpeed = 14})
-spawnBoar(7, 3, {spawnXTile = 3, spawnYTile = 4, direction = 'left', walkSpeed = 14})
-spawnBoar(7, 5, {spawnXTile = 4, spawnYTile = 3, direction = 'left', walkSpeed = 14})
-spawnBoar(7, 5, {spawnXTile = 6, spawnYTile = 5, direction = 'left', walkSpeed = 14})
+spawnBoar(7, 3, {spawnXTile = 1, spawnYTile = 2, direction = 'left', walkSpeed = 14, status = 'reintegrated'})
+
+spawnBoar(7, 5, {spawnXTile = 4, spawnYTile = 3, direction = 'left', walkSpeed = 14, status = 'corrupt'})
+spawnBoar(7, 5, {spawnXTile = 6, spawnYTile = 5, direction = 'left', walkSpeed = 14, status = 'corrupt'})
 
 
-spawnBoar(6, 4, {spawnXTile = 6, spawnYTile = 1, direction = 'left', walkSpeed = 14})
-spawnBoar(8, 4, {spawnXTile = 2, spawnYTile = 3, direction = 'left', walkSpeed = 14})
+spawnBoar(6, 4, {spawnXTile = 6, spawnYTile = 1, direction = 'left', walkSpeed = 14, status = 'corrupt'})
+spawnBoar(8, 4, {spawnXTile = 2, spawnYTile = 3, direction = 'left', walkSpeed = 14, status = 'corrupt'})
 
  -- table.insert(MAP[7][3].entities, Entity {
  --   animations = ENTITY_DEFS['boar'].animations,
@@ -593,9 +595,9 @@ spawnBoar(8, 4, {spawnXTile = 2, spawnYTile = 3, direction = 'left', walkSpeed =
 -- })
 
 --GECKO ROAD
-spawnGecko(8, 3, {spawnXTile = 5, spawnYTile = 5, direction = 'up', walkSpeed = 9, idleAnimation = 'idle-up'})
-spawnGecko(8, 3, {spawnXTile = 2, spawnYTile = 3, direction = 'up', walkSpeed = 11, idleAnimation = 'idle-up'})
-spawnGecko(8, 3, {spawnXTile = 7, spawnYTile = 4, direction = 'left', walkSpeed = 9, idleAnimation = 'idle-up'})
+spawnGecko(8, 3, {spawnXTile = 5, spawnYTile = 5, direction = 'up', walkSpeed = 9, idleAnimation = 'idle-up', status = 'corrupt'})
+spawnGecko(8, 3, {spawnXTile = 2, spawnYTile = 3, direction = 'up', walkSpeed = 11, idleAnimation = 'idle-up', status = 'corrupt'})
+spawnGecko(8, 3, {spawnXTile = 7, spawnYTile = 4, direction = 'left', walkSpeed = 9, idleAnimation = 'idle-up', status = 'corrupt'})
 
 
 
@@ -734,12 +736,12 @@ table.insert(MAP[1][12].collidableMapObjects, Pushable(9, 2, 'boulder'))
 
 
 --DARK TEMPLE
-spawnBat(1, 12, {spawnColumn = 1, spawnRow = 5, spawnTimer = 3})
-spawnBat(1, 12, {spawnColumn = 4, spawnRow = 1, spawnTimer = 3})
-spawnBat(1, 12, {spawnColumn = 7, spawnRow = 8, spawnTimer = 3})
+spawnBat(1, 12, {spawnColumn = 1, spawnRow = 5, spawnTimer = 3, status = 'corrupt'})
+spawnBat(1, 12, {spawnColumn = 4, spawnRow = 1, spawnTimer = 3, status = 'corrupt'})
+spawnBat(1, 12, {spawnColumn = 7, spawnRow = 8, spawnTimer = 3, status = 'corrupt'})
 
-spawnBat(2, 13, {spawnColumn = 6, spawnRow = 1, spawnTimer = 2.5})
-spawnBat(2, 13, {spawnColumn = 6, spawnRow = 8, spawnTimer = 3})
+spawnBat(2, 13, {spawnColumn = 6, spawnRow = 1, spawnTimer = 2.5, status = 'corrupt'})
+spawnBat(2, 13, {spawnColumn = 6, spawnRow = 8, spawnTimer = 3, status = 'corrupt'})
 
 --MAGE'S CASTLE
 insertWarpZone(9, 2, 10, 19, 5, 2, 5, 8)

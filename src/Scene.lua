@@ -330,11 +330,8 @@ function Scene:generatePingBackStack()
 
   if MAP[row] and MAP[row][colCheck] then
     for k, v in pairs(MAP[row][colCheck].entities) do
-      if v.enemy then
-        if v.status == 'corrupt' then
-          local resonanceColor = 'corrupt'
-          self.pingbackStack['left'][#self.pingbackStack['left'] + 1] = Resonance('enemy', nil, resonanceColor, xPositionLock, v.y)
-        end
+      if v.enemy and v.status then
+        self.pingbackStack['left'][#self.pingbackStack['left'] + 1] = Resonance('enemy', nil, v.status, xPositionLock, v.y)
       end
     end
   end
@@ -346,11 +343,8 @@ function Scene:generatePingBackStack()
 
   if MAP[row] and MAP[row][colCheck] then
     for k, v in pairs(MAP[row][colCheck].entities) do
-      if v.enemy then
-        if v.status == 'corrupt' then
-          local resonanceColor = 'corrupt'
-          self.pingbackStack['right'][#self.pingbackStack['right'] + 1] = Resonance('enemy', nil, resonanceColor, xPositionLock, v.y)
-        end
+      if v.enemy and v.status then
+        self.pingbackStack['right'][#self.pingbackStack['right'] + 1] = Resonance('enemy', nil, v.status, xPositionLock, v.y)
       end
     end
   end
@@ -362,11 +356,8 @@ function Scene:generatePingBackStack()
 
   if MAP[rowCheck] and MAP[rowCheck][col] then
     for k, v in pairs(MAP[rowCheck][col].entities) do
-      if v.enemy then
-        if v.status == 'corrupt' then
-          local resonanceColor = 'corrupt'
-          self.pingbackStack['top'][#self.pingbackStack['top'] + 1] = Resonance('enemy', nil, resonanceColor, v.x, yPositionLock)
-        end
+      if v.enemy and v.status then
+        self.pingbackStack['top'][#self.pingbackStack['top'] + 1] = Resonance('enemy', nil, v.status, v.x, yPositionLock)
       end
     end
   end
@@ -378,11 +369,8 @@ function Scene:generatePingBackStack()
 
   if MAP[rowCheck] and MAP[rowCheck][col] then
     for k, v in pairs(MAP[rowCheck][col].entities) do
-      if v.enemy then
-        if v.status == 'corrupt' then
-          local resonanceColor = 'corrupt'
-          self.pingbackStack['bottom'][#self.pingbackStack['bottom'] + 1] = Resonance('enemy', nil, resonanceColor, v.x, yPositionLock)
-        end
+      if v.enemy and v.status then
+        self.pingbackStack['bottom'][#self.pingbackStack['bottom'] + 1] = Resonance('enemy', nil, v.status, v.x, yPositionLock)
       end
     end
   end

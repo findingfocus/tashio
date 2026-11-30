@@ -4,9 +4,11 @@ function Resonance:init(entityType, entity, status, x, y)
   self.entityType = entityType or nil
   self.entity = entity or nil
   if self.entity then
+    self.status = entity.status or status or 'corrupt'
     self.entityX = self.entity.x
     self.entityY = self.entity.y
   else
+    self.status = status or 'corrupt'
     self.entityX = 0
     self.entityY = 0
   end
@@ -18,7 +20,7 @@ function Resonance:init(entityType, entity, status, x, y)
   end
 
   --TODO ADD STATE FIELD TO ALL ENTITIES, MAYBE CALL IT STATUS
-  self.status = status or 'corrupt'
+
 
   if self.entityType == 'player' then
     self.luteResonanceX = gPlayer.x + TILE_SIZE / 2
@@ -85,7 +87,7 @@ function Resonance:update(dt)
         if entity.distanceToPlayer < self.luteResonanceRadius then
           --EMIT RINGS TEST
           if not self.collided[entity] then
-            table.insert(entity.resonanceRings, Resonance('enemy', entity, entity.resonanceState))
+            table.insert(entity.resonanceRings, Resonance('enemy', entity, entity.status))
             self.collided[entity] = true
           end
         end
@@ -121,10 +123,19 @@ function Resonance:render()
 
     --RESONANCE RING STATE COLOR
     if self.status == 'corrupt' then
+      --PURPLE
       love.graphics.setColor(195/255, 0/255, 255/255, self.luteResonanceAlpha/255)
     elseif self.status == 'cleansed' then
-      love.graphics.setColor(0/255, 255/255, 0/255, self.luteResonanceAlpha/255)
+      --ORANGE
+      love.graphics.setColor(242/255, 126/255, 10/255, self.luteResonanceAlpha/255)
+    elseif self.status == 'follow' then
+      --AQUA GREEN
+      love.graphics.setColor(22/255, 242/255, 191/255, self.luteResonanceAlpha/255)
+    elseif self.status == 'displaced' then
+      --RED
+      love.graphics.setColor(242/255, 36/255, 22/255, self.luteResonanceAlpha/255)
     elseif self.status == 'reintegrated' then
+      --GOLD
       love.graphics.setColor(255/255, 206/255, 82/255, self.luteResonanceAlpha/255)
     end
     love.graphics.circle('line', self.luteResonanceX, self.luteResonanceY, self.luteResonanceRadius)

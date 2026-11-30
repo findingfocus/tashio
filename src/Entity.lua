@@ -66,7 +66,7 @@ function Entity:init(def)
   --self.walkSpeed = math.random
   self.offscreen = false
   self.psystem = love.graphics.newParticleSystem(particle, 400)
-  self.status = 'corrupt'
+  self.status = def.status or 'corrupt'
 
   self.offsetX = def.offsetX or 0
   self.offsetY = def.offsetY or 0
